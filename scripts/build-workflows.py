@@ -33,7 +33,10 @@ SECRET = re.compile(
     r"|Bearer\s+[A-Za-z0-9._-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY|\b\d{8,10}:[A-Za-z0-9_-]{35}\b"
     r"|n8n_api_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{40,}|(sk|rk)_live_[A-Za-z0-9]{20,}"
     r"|discord(app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]{20,}|hooks\.slack\.com/services/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+"
-    r"|[?&](api[_-]?key|apikey|access[_-]?token|token|key)=[A-Za-z0-9_-]{20,})"
+    r"|[?&](api[_-]?key|apikey|access[_-]?token|token|key)=[A-Za-z0-9_-]{20,}"
+    # secrets written into request bodies or URLs as text, e.g. "client_secret": "abc123..."
+    r"|(?i:client[_-]?secret|invite[_-]?token|refresh[_-]?token|access[_-]?token|api[_-]?key)"
+    r"[\\\"'\s:=]{1,8}[A-Za-z0-9_\-]{24,})"
 )
 
 # Reviewed by hand (malware/safety pass, 2026-12-13) and kept off the site.
@@ -75,7 +78,9 @@ def headers_secret(node):
         nonlocal found
         if isinstance(o, dict):
             n, v = str(o.get("name", "")), o.get("value")
-            if KEYISH.search(n) and isinstance(v, str) and len(v) >= 16 and not PLACEHOLDER.match(v):
+            # Also bare short names services use for keys, e.g. ?key=... or ?appid=...
+            keyish = KEYISH.search(n) or n.strip().lower() in {"key", "appid", "app_id", "sig", "signature", "auth"}
+            if keyish and isinstance(v, str) and len(v) >= 16 and not PLACEHOLDER.match(v):
                 found = True
             for x in o.values():
                 walk(x)
