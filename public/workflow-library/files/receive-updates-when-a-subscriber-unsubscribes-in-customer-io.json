@@ -1,0 +1,1 @@
+{"name":"Receive updates when a subscriber unsubscribes in Customer.io","nodes":[{"name":"Customer.io Trigger","type":"n8n-nodes-base.customerIoTrigger","position":[650,260],"parameters":{"events":["customer.unsubscribed"]},"credentials":{"customerIoApi":"customerIO"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

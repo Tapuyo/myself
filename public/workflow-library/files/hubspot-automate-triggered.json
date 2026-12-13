@@ -1,0 +1,1 @@
+{"name":"HubSpot Automate Triggered","nodes":[{"name":"Hubspot Trigger","type":"n8n-nodes-base.hubspotTrigger","position":[700,260],"parameters":{"appId":"dghert3","additionalFields":{"maxConcurrentRequests":5}},"credentials":{"hubspotDeveloperApi":"hubspot_trigger"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

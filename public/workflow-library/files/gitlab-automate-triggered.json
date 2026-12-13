@@ -1,0 +1,1 @@
+{"name":"Gitlab Automate Triggered","nodes":[{"name":"Gitlab Trigger","type":"n8n-nodes-base.gitlabTrigger","position":[460,480],"parameters":{"owner":"n8n-io","events":["*"],"repository":"n8n-docs"},"credentials":{"gitlabApi":"gitlab_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

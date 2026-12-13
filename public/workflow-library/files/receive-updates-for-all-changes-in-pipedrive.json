@@ -1,0 +1,1 @@
+{"name":"Receive updates for all changes in Pipedrive","nodes":[{"name":"Pipedrive Trigger","type":"n8n-nodes-base.pipedriveTrigger","position":[750,250],"parameters":{},"credentials":{"pipedriveApi":""},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

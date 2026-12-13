@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import profile from "../content/profile.json";
 
-const sections: { label: string; hash: string }[] = [
+// `hash` scrolls to a Home section; `to` opens its own page.
+const sections: ({ label: string; hash: string } | { label: string; to: string })[] = [
   { label: "About", hash: "#about" },
   { label: "Skills", hash: "#skills" },
   { label: "Projects", hash: "#projects" },
+  { label: "Workflows", to: "/workflows" },
   { label: "Experience", hash: "#experience" },
 ];
 
@@ -24,11 +26,17 @@ export function Nav() {
           <Link to="/" className="hover:text-slate-900">
             Home
           </Link>
-          {sections.map((s) => (
-            <HashLink key={s.hash} smooth to={`/${s.hash}`} className="hover:text-slate-900">
-              {s.label}
-            </HashLink>
-          ))}
+          {sections.map((s) =>
+            "to" in s ? (
+              <Link key={s.to} to={s.to} className="hover:text-slate-900">
+                {s.label}
+              </Link>
+            ) : (
+              <HashLink key={s.hash} smooth to={`/${s.hash}`} className="hover:text-slate-900">
+                {s.label}
+              </HashLink>
+            ),
+          )}
           <Link to="/contact" className="hover:text-slate-900">
             Contact
           </Link>

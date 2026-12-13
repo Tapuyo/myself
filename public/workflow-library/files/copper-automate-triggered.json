@@ -1,0 +1,1 @@
+{"name":"Copper Automate Triggered","nodes":[{"name":"Copper Trigger","type":"n8n-nodes-base.copperTrigger","position":[890,400],"parameters":{"event":"new","resource":"project"},"credentials":{"copperApi":"copper_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

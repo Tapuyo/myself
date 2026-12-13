@@ -1,0 +1,1 @@
+{"name":"Jira Automate Triggered","nodes":[{"name":"Jira Trigger","type":"n8n-nodes-base.jiraTrigger","position":[880,400],"parameters":{"events":["*"],"additionalFields":{}},"credentials":{"jiraSoftwareCloudApi":"n8n"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

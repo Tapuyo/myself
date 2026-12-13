@@ -1,0 +1,1 @@
+{"name":"Receive updates when an event occurs in Asana","nodes":[{"name":"Asana-Trigger","type":"n8n-nodes-base.asanaTrigger","position":[1490,860],"parameters":{"resource":"Tweets","workspace":"Engineering"},"credentials":{"asanaApi":"asana"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

@@ -1,0 +1,1 @@
+{"name":"Receive updates when a billing plan is activated in PayPal","nodes":[{"name":"PayPal Trigger","type":"n8n-nodes-base.payPalTrigger","position":[1130,620],"parameters":{"events":["BILLING.PLAN.ACTIVATED"]},"credentials":{"payPalApi":"paypal"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

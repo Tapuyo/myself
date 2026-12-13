@@ -1,0 +1,1 @@
+{"name":"Clockify Automate Triggered","nodes":[{"name":"Clockify Trigger","type":"n8n-nodes-base.clockifyTrigger","position":[450,480],"parameters":{"pollTimes":{"item":[{"mode":"everyMinute"}]},"workspaceId":"5f115b31e3f0ad7f90326b39"},"credentials":{"clockifyApi":"clockify_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

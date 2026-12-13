@@ -1,0 +1,1 @@
+{"name":"Receive updates when a form submission occurs in your Webflow website","nodes":[{"name":"Webflow Trigger","type":"n8n-nodes-base.webflowTrigger","position":[514,217],"parameters":{"site":"5f4e2d2bbdf69039816428f7","authentication":"oAuth2"},"credentials":{"webflowOAuth2Api":"webflow"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

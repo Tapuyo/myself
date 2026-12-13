@@ -1,0 +1,1 @@
+{"name":"Receive updates for events in Chargebee","nodes":[{"name":"Chargebee Trigger","type":"n8n-nodes-base.chargebeeTrigger","position":[700,250],"parameters":{"events":["*"]},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

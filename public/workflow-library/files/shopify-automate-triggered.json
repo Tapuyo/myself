@@ -1,0 +1,1 @@
+{"name":"Shopify Automate Triggered","nodes":[{"name":"Shopify Trigger","type":"n8n-nodes-base.shopifyTrigger","position":[450,450],"parameters":{"topic":"orders/create"},"credentials":{"shopifyApi":"shopify_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

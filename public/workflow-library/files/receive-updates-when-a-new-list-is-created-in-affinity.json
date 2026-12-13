@@ -1,0 +1,1 @@
+{"name":"Receive updates when a new list is created in Affinity","nodes":[{"name":"Affinity-Trigger","type":"n8n-nodes-base.affinityTrigger","position":[690,260],"parameters":{"events":["list.created"]},"credentials":{"affinityApi":"affinity"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

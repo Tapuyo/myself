@@ -1,0 +1,1 @@
+{"name":"Receive updates when a customer is created in HelpScout","nodes":[{"name":"HelpScout Trigger","type":"n8n-nodes-base.helpScoutTrigger","position":[690,260],"parameters":{"events":["customer.created"]},"credentials":{"helpScoutOAuth2Api":"helpscout"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

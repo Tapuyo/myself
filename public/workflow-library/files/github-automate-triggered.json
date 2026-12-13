@@ -1,0 +1,1 @@
+{"name":"GitHub Automate Triggered","nodes":[{"name":"Github Trigger","type":"n8n-nodes-base.githubTrigger","position":[260,410],"parameters":{"owner":"n8n-io","events":["*"],"repository":"n8n-docs"},"credentials":{"githubApi":"github_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

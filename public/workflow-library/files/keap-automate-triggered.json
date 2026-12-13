@@ -1,0 +1,1 @@
+{"name":"Keap Automate Triggered","nodes":[{"name":"Keap Trigger","type":"n8n-nodes-base.keapTrigger","position":[440,320],"parameters":{"eventId":"contact.add"},"credentials":{"keapOAuth2Api":"keap_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

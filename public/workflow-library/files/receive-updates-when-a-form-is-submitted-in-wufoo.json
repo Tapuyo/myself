@@ -1,0 +1,1 @@
+{"name":"Receive updates when a form is submitted in Wufoo","nodes":[{"name":"Wufoo Trigger","type":"n8n-nodes-base.wufooTrigger","position":[1290,140],"parameters":{"form":"n8n"},"credentials":{"wufooApi":"wufoo"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

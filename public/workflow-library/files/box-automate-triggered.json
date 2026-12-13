@@ -1,0 +1,1 @@
+{"name":"Box Automate Triggered","nodes":[{"name":"Box Trigger","type":"n8n-nodes-base.boxTrigger","position":[1027,368],"parameters":{"events":["FOLDER.MOVED","FOLDER.DOWNLOADED"],"targetId":"118847708963","targetType":"file"},"credentials":{"boxOAuth2Api":"box_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

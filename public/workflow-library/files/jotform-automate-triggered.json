@@ -1,0 +1,1 @@
+{"name":"Jotform Automate Triggered","nodes":[{"name":"JotForm Trigger","type":"n8n-nodes-base.jotFormTrigger","position":[870,400],"parameters":{"form":"202012795501445"},"credentials":{"jotFormApi":"jotform_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

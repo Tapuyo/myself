@@ -1,0 +1,1 @@
+{"name":"Bitbucket Automate Triggered","nodes":[{"name":"Bitbucket Trigger","type":"n8n-nodes-base.bitbucketTrigger","position":[880,390],"parameters":{"events":["repo:push"],"resource":"repository","repository":"test"},"credentials":{"bitbucketApi":"bitbucket_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

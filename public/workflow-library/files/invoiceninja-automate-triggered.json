@@ -1,0 +1,1 @@
+{"name":"Invoiceninja Automate Triggered","nodes":[{"name":"Invoice Ninja Trigger","type":"n8n-nodes-base.invoiceNinjaTrigger","position":[890,400],"parameters":{"event":"create_invoice"},"credentials":{"invoiceNinjaApi":"invoice_ninja_creds"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}

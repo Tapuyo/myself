@@ -1,0 +1,1 @@
+{"name":"Receive updates when an email is bounced or opened","nodes":[{"name":"Postmark Trigger","type":"n8n-nodes-base.postmarkTrigger","position":[690,260],"parameters":{"events":["bounce","open"],"includeContent":true},"credentials":{"postmarkApi":"postmark"},"typeVersion":1}],"connections":{"Postmark Trigger":{"main":[[]]}},"settings":{"executionOrder":"v1"},"active":false}

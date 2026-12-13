@@ -1,0 +1,1 @@
+{"name":"Receive updates when an event occurs in Taiga","nodes":[{"name":"Taiga Trigger","type":"n8n-nodes-base.taigaTrigger","position":[690,260],"parameters":{"projectId":385605},"credentials":{"taigaCloudApi":"taiga"},"typeVersion":1}],"connections":{},"settings":{"executionOrder":"v1"},"active":false}
