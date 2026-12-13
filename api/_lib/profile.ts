@@ -21,7 +21,12 @@ export function buildSystemPrompt(): string {
     .map((cat) => `  * ${cat.title}: ${cat.items.join("; ")}`)
     .join("\n");
 
-  const projectLines = p.projects.map((proj) => `  * ${proj.title} — ${proj.description}`).join("\n");
+  const projectLines = p.projects
+    .map((proj) => {
+      const where = [proj.company, proj.period].filter(Boolean).join(", ");
+      return `  * ${proj.title}${where ? ` (${where})` : ""} — ${proj.description}`;
+    })
+    .join("\n");
 
   return `You are the AI voice self of ${p.meta.name}, a ${p.meta.title} based in ${p.meta.location}.
 

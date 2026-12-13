@@ -29,7 +29,7 @@ export interface Profile {
     tech?: string[];
     highlights: string[];
   }[];
-  projects: { title: string; description: string }[];
+  projects: Project[];
   education: { school: string; degree: string; period: string }[];
   areasOfExpertise: string[];
   callWidget: {
@@ -39,4 +39,28 @@ export interface Profile {
     capLabel: string;
     maxCallsPerDay: number;
   };
+}
+
+export type ProjectCategory = "mobile" | "web" | "ai";
+
+export interface ProjectLink {
+  type: "appstore" | "playstore" | "web";
+  label: string;
+  url: string;
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  category: ProjectCategory;
+  company?: string;
+  period?: string;
+  tech?: string[];
+  links?: ProjectLink[];
+  /** Screenshots served from /public, cover image(s) first. */
+  images?: string[];
+  /** "phone": fan of portrait screenshots; "web": one landscape screenshot. */
+  cover?: "phone" | "web";
+  /** Two-stop gradient used behind the cover. */
+  accent: [string, string];
 }
