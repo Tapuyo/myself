@@ -30,8 +30,24 @@ FILES = OUT / "files"
 SECRET = re.compile(
     r"(sk-(proj-)?[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[abposr]-[A-Za-z0-9-]{10,}"
     r"|gh[pousr]_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\."
-    r"|Bearer\s+[A-Za-z0-9._-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY|\b\d{8,10}:[A-Za-z0-9_-]{35}\b)"
+    r"|Bearer\s+[A-Za-z0-9._-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY|\b\d{8,10}:[A-Za-z0-9_-]{35}\b"
+    r"|n8n_api_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{40,}|(sk|rk)_live_[A-Za-z0-9]{20,}"
+    r"|discord(app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]{20,}|hooks\.slack\.com/services/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+"
+    r"|[?&](api[_-]?key|apikey|access[_-]?token|token|key)=[A-Za-z0-9_-]{20,})"
 )
+
+# Reviewed by hand (malware/safety pass, 2026-12-13) and kept off the site.
+UNSAFE = {
+    "credentials-transfer": "exports all credentials decrypted and sends them to the author's own server",
+    "automating-betting-data-retrieval-with-theoddsapi-and-airtable": "author's API key in request URLs",
+    "splitout-http-send-webhook-0840": "author's Algolia key in request URL",
+    "webhook-code-create-webhook": "author's DingTalk access token",
+    "steam-cf-report": "puts webhook input straight into a shell command",
+    "n8n-espa-ol-nocodebot": "puts Telegram message text straight into a shell command",
+    "executeworkflow-executecommandtool-create-triggered": "AI agent writes files through unescaped shell commands",
+}
+# Personal request-inspection inboxes: results would go to the original author.
+WEBHOOK_SITE = re.compile(r"https://webhook\.site/[0-9a-f-]{36}")
 KEYISH = re.compile(r"(api[_-]?key|secret|token|password|passwd|authorization)", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PLACEHOLDER = re.compile(r"^(=|\{\{|<|your|xxx|\*{3}|YOUR|\$)", re.I)
@@ -96,7 +112,7 @@ if OUT.exists():
     shutil.rmtree(OUT)
 FILES.mkdir(parents=True)
 
-index, skipped_secret, seen, seen_content, duplicates = [], [], set(), set(), 0
+index, skipped_secret, skipped_unsafe, seen, seen_content, duplicates = [], [], [], set(), set(), 0
 for row in AUDIT:
     if row["status"] == "broken":
         continue
@@ -114,7 +130,9 @@ for row in AUDIT:
         n.pop("webhookId", None)
         if n.get("type") != "n8n-nodes-base.stickyNote" and "parameters" in n:
             # recipients, senders, calendar ids: replace real addresses (sticky notes keep author credits)
-            n["parameters"] = json.loads(EMAIL.sub("you@example.com", json.dumps(n["parameters"], ensure_ascii=False)))
+            text = EMAIL.sub("you@example.com", json.dumps(n["parameters"], ensure_ascii=False))
+            text = WEBHOOK_SITE.sub("https://webhook.site/REPLACE-WITH-YOUR-ID", text)
+            n["parameters"] = json.loads(text)
         for cred in (n.get("credentials") or {}).values():
             if isinstance(cred, dict):
                 cred.pop("id", None)
@@ -137,6 +155,9 @@ for row in AUDIT:
     if slug in seen:
         slug = f"{slug}-{slugify(path.stem.split('_')[0])}"
     seen.add(slug)
+    if slug in UNSAFE:
+        skipped_unsafe.append(slug)
+        continue
     (FILES / f"{slug}.json").write_text(json.dumps(clean, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     real = [n for n in nodes if n.get("type") != "n8n-nodes-base.stickyNote"]
@@ -155,6 +176,9 @@ for row in AUDIT:
 index.sort(key=lambda r: (not r["ai"], r["n"].lower()))
 (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(f"published {len(index)} workflows, {sum(r['ai'] for r in index)} AI; "
-      f"skipped {len(skipped_secret)} with possible secrets and {duplicates} duplicates")
+      f"skipped {len(skipped_secret)} with possible secrets, {len(skipped_unsafe)} unsafe and {duplicates} duplicates")
+missing = set(UNSAFE) - set(skipped_unsafe)
+if missing:
+    print("  note: UNSAFE entries not matched (renamed or already skipped):", sorted(missing))
 for f in skipped_secret[:40]:
     print("  secret?", f)
