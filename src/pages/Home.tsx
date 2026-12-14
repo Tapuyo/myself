@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { AboutSection } from "../components/AboutSection";
+import { AssistantPromo } from "../components/AssistantPromo";
 import { CallCapNotice } from "../components/CallCapNotice";
 import { ExperienceTimeline } from "../components/ExperienceTimeline";
 import { FeatureStatsBar } from "../components/FeatureStatsBar";
@@ -16,6 +17,7 @@ export default function Home() {
         <CallCapNotice className="mx-auto max-w-md" />
       </div>
       <FeatureStatsBar />
+      <AssistantPromo />
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />

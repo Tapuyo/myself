@@ -1,6 +1,14 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AssistantLayout } from "./components/assistant/ui";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
+import AccountPage from "./pages/assistant/AccountPage";
+import DashboardPage from "./pages/assistant/DashboardPage";
+import LandingPage from "./pages/assistant/LandingPage";
+import LoginPage from "./pages/assistant/LoginPage";
+import ProjectPage from "./pages/assistant/ProjectPage";
+import ResetPasswordPage from "./pages/assistant/ResetPasswordPage";
+import SignupPage from "./pages/assistant/SignupPage";
 import CallPage from "./pages/CallPage";
 import ContactPage from "./pages/ContactPage";
 import Home from "./pages/Home";
@@ -17,6 +25,15 @@ export default function App() {
             <Route path="/call" element={<CallPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/workflows" element={<WorkflowsPage />} />
+            <Route path="/assistant" element={<AssistantLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="signup" element={<SignupPage />} />
+              <Route path="login" element={<LoginPage />} />
+              <Route path="reset-password" element={<ResetPasswordPage />} />
+              <Route path="dashboard" element={<DashboardPage />} />
+              <Route path="account" element={<AccountPage />} />
+              <Route path="projects/:id" element={<ProjectPage />} />
+            </Route>
           </Routes>
         </main>
         <Footer />
