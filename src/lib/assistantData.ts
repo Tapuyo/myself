@@ -92,11 +92,14 @@ export interface Project {
   description: string | null;
   status: ProjectStatus;
   submitted_at: string | null;
+  /** Workflow designer data; raw JSON, parse with parseWorkflow / parseRequirements. */
+  workflow?: unknown;
+  requirements?: unknown;
   created_at: string;
   updated_at: string;
 }
 
-function db() {
+export function db() {
   if (!supabase) throw new Error("Accounts aren't set up on this site yet.");
   return supabase;
 }

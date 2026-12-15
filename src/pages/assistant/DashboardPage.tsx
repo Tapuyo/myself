@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { DashboardShell } from "../../components/assistant/DashboardShell";
 import { RequireAccount } from "../../components/assistant/RequireAccount";
+import { UnreadBadge } from "../../components/assistant/UnreadProvider";
 import {
   Alert,
   Field,
@@ -13,6 +14,7 @@ import {
   StatusBadge,
 } from "../../components/assistant/ui";
 import { useAssistantAuth } from "../../lib/assistantAuth";
+import { useUnread } from "../../lib/assistantChat";
 import { createProject, errorMessage, listProjects, type Project } from "../../lib/assistantData";
 
 export default function DashboardPage() {
@@ -27,6 +29,7 @@ export default function DashboardPage() {
 
 function Dashboard() {
   const { profile } = useAssistantAuth();
+  const unread = useUnread();
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
@@ -93,7 +96,10 @@ function Dashboard() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-semibold text-slate-900">{p.name}</h2>
-                    <StatusBadge status={p.status} />
+                    <span className="flex flex-none items-center gap-2">
+                      <UnreadBadge count={unread.client.get(p.id) ?? 0} />
+                      <StatusBadge status={p.status} />
+                    </span>
                   </div>
                   {p.description && <p className="mt-2 line-clamp-3 text-sm text-slate-600">{p.description}</p>}
                   <p className="mt-auto pt-4 text-xs text-slate-400">

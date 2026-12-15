@@ -3,6 +3,8 @@ import { AssistantLayout } from "./components/assistant/ui";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
 import AccountPage from "./pages/assistant/AccountPage";
+import AdminPage from "./pages/assistant/AdminPage";
+import AdminProjectPage from "./pages/assistant/AdminProjectPage";
 import DashboardPage from "./pages/assistant/DashboardPage";
 import LandingPage from "./pages/assistant/LandingPage";
 import LoginPage from "./pages/assistant/LoginPage";
@@ -33,6 +35,8 @@ export default function App() {
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="projects/:id" element={<ProjectPage />} />
+              <Route path="admin" element={<AdminPage />} />
+              <Route path="admin/:id" element={<AdminProjectPage />} />
             </Route>
           </Routes>
         </main>

@@ -12,5 +12,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["api", "src/content/profile.json", "src/content/profile.types.ts"]
+  "include": ["api", "src/content/profile.json", "src/content/profile.types.ts", "src/lib/workflow.ts"]
 }
