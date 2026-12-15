@@ -159,12 +159,15 @@ export default function WorkflowsPage() {
         )}
 
         <p className="mt-12 text-center text-xs text-slate-500">
-          Workflows collected in{" "}
+          Community workflows from{" "}
           <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">
             zie619/n8n-workflows
-          </a>{" "}
-          (MIT license) from the n8n community; credit belongs to their original authors. Real email addresses
-          and stored credentials were removed. Add your own credentials in n8n before running.
+          </a>
+          , © 2025 Zie619,{" "}
+          <a href={`${LIBRARY_BASE}/LICENSE.txt`} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">
+            MIT license
+          </a>
+          . Add your own credentials before running.
         </p>
       </section>
 

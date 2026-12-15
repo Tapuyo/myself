@@ -113,9 +113,12 @@ def category(node_type):
     return "app"
 
 
-if OUT.exists():
-    shutil.rmtree(OUT)
+# The MIT license must ship with the workflows, so it survives the rebuild.
+license_file = OUT / "LICENSE.txt"
+license_text = license_file.read_bytes()
+shutil.rmtree(OUT)
 FILES.mkdir(parents=True)
+license_file.write_bytes(license_text)
 
 index, skipped_secret, skipped_unsafe, seen, seen_content, duplicates = [], [], [], set(), set(), 0
 for row in AUDIT:
