@@ -17,15 +17,21 @@ export function Hero() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            to="/call"
+            to="/assistant"
             className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          >
+            {profile.hero.assistantCta}
+          </Link>
+          <Link
+            to="/call"
+            className="rounded-xl border border-blue-600 px-6 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
           >
             {profile.hero.primaryCta}
           </Link>
           <HashLink
             smooth
             to="/#projects"
-            className="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400"
+            className="px-3 py-3 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
           >
             {profile.hero.secondaryCta} →
           </HashLink>

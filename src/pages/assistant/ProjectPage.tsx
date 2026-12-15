@@ -128,7 +128,7 @@ function ProjectDetail() {
         <div className="mt-4">
           <Alert tone="success">
             Your project is submitted. I'll build and test it within 1–3 days, then send you a recording. Need to change
-            something? Message me with the button at the bottom of the page and I can send it back to you.
+            something? Message me with the button on the right of the page and I can send it back to you.
           </Alert>
         </div>
       )}

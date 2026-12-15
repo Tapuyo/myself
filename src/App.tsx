@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AssistantLayout } from "./components/assistant/ui";
 import { Footer } from "./components/Footer";
+import { AssistantBar } from "./components/AssistantBar";
 import { Nav } from "./components/Nav";
 import AccountPage from "./pages/assistant/AccountPage";
 import AdminPage from "./pages/assistant/AdminPage";
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="flex min-h-screen flex-col bg-white">
+        <AssistantBar />
         <Nav />
         <main className="flex-1">
           <Routes>

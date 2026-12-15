@@ -12,6 +12,7 @@
     "greeting": "Hi, I'm John Taps",
     "headline": ["You can call me.", "Or call my AI self."],
     "subcopy": "Can't reach me right now? No worries. Call my AI self to ask about my work, skills, experience, or anything you want to know.",
+    "assistantCta": "Build your own AI Business Assistant",
     "primaryCta": "Call My AI Self",
     "secondaryCta": "View My Work"
   },

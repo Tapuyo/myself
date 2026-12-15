@@ -13,11 +13,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <AssistantPromo />
       <div className="mx-auto max-w-6xl px-6">
         <CallCapNotice className="mx-auto max-w-md" />
       </div>
       <FeatureStatsBar />
-      <AssistantPromo />
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />

@@ -101,7 +101,7 @@ export function ChatPanel({ messages, suggestions, busy, error, lockedReason, on
               ))}
             </div>
           )}
-          <form onSubmit={submit} className="flex items-end gap-2">
+          <form onSubmit={submit} className="flex items-end gap-2 pr-5 lg:pr-0">
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}

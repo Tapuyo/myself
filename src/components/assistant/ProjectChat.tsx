@@ -34,13 +34,16 @@ export function ProjectChat({ projectId, asOwner, otherName, defaultOpen = false
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl hover:bg-slate-700"
+        // A narrow tab on the edge: it stays in the page margin, so it never covers the AI chat's Send button.
+        className="fixed right-0 top-1/2 z-40 inline-flex -translate-y-1/2 items-center gap-2 rounded-l-xl bg-slate-900 px-2 py-4 text-sm font-semibold text-white shadow-xl [writing-mode:vertical-rl] hover:bg-slate-700"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12z" />
         </svg>
         Message {otherName}
-        <UnreadBadge count={count} />
+        <span className="[writing-mode:horizontal-tb]">
+          <UnreadBadge count={count} />
+        </span>
       </button>
     );
   }

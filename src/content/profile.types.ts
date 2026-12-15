@@ -12,6 +12,7 @@ export interface Profile {
     greeting: string;
     headline: string[];
     subcopy: string;
+    assistantCta: string;
     primaryCta: string;
     secondaryCta: string;
   };
