@@ -13,7 +13,6 @@ import {
 } from "../lib/workflows";
 
 const PER_PAGE = 24;
-const SOURCE_URL = "https://github.com/zie619/n8n-workflows";
 
 export default function WorkflowsPage() {
   const [all, setAll] = useState<WorkflowSummary[] | null>(null);
@@ -159,11 +158,7 @@ export default function WorkflowsPage() {
         )}
 
         <p className="mt-12 text-center text-xs text-slate-500">
-          Community workflows from{" "}
-          <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">
-            zie619/n8n-workflows
-          </a>
-          , © 2025 Zie619,{" "}
+          Community workflows © 2025 Zie619,{" "}
           <a href={`${LIBRARY_BASE}/LICENSE.txt`} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">
             MIT license
           </a>
